@@ -8,6 +8,7 @@ const users = [
 
 const searchInput = document.getElementById("search");
 const list = document.getElementById("user-list");
+const sortSelect = document.getElementById("sort");
 
 // Filter logic (we will move this to js/filter.js later)
 function filterUsers(allUsers, query) {
@@ -30,8 +31,17 @@ function render(items) {
   });
 }
 
-searchInput.addEventListener("input", () => {
-  render(filterUsers(users, searchInput.value));
-});
+function sortUsers(items, order) {
+  const sorted = [...items].sort((a, b) => a.name.localeCompare(b.name));
+  return order === "desc" ? sorted.reverse() : sorted;
+}
 
-render(users);
+function update() {
+  const filtered = filterUsers(users, searchInput.value);
+  render(sortUsers(filtered, sortSelect.value));
+}
+
+searchInput.addEventListener("input", update);
+sortSelect.addEventListener("change", update);
+
+update();
