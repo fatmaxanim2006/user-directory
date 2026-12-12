@@ -1,3 +1,5 @@
+import { filterUsers } from "./filter.js";
+
 const users = [
   { name: "Aysel Mammadova", email: "aysel@example.com", city: "Baku" },
   { name: "Elvin Hasanov", email: "elvin@example.com", city: "Ganja" },
@@ -9,18 +11,6 @@ const users = [
 const searchInput = document.getElementById("search");
 const list = document.getElementById("user-list");
 const sortSelect = document.getElementById("sort");
-
-// Filter logic (we will move this to js/filter.js later)
-function filterUsers(allUsers, query) {
-  const q = query.trim().toLowerCase();
-  if (!q) return allUsers;
-  return allUsers.filter(
-    (u) =>
-      u.name.toLowerCase().includes(q) ||
-      u.email.toLowerCase().includes(q) ||
-      u.city.toLowerCase().includes(q)
-  );
-}
 
 function render(items) {
   list.innerHTML = "";
